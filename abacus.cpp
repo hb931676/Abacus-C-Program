@@ -1,29 +1,34 @@
 #include <iostream>
-#ifndef LINKEDLISTS_HPP /* Add a linked list library for ease! */
+/* A linked list library for easy use! */
 #include ".\headers\linkedlists.hpp"
-#endif
-#include <conio.h>
 
 typedef unsigned u_int16; // Regular Unsigned number
-typedef unsigned long u_int32; // Larger Unsigned number
 typedef unsigned long long u_int64; // VERY large Unsigned number
 
 /* ASCII art for the abacus! 
     Defined at the bottom of the program!
 */
-void createTable(const char* abacusBottomLines[6], const char* abacusTopLine, const char* abacusTopShifted);
+void createTable(const char* abacusBottom[], const char* abacusTop[]);
 
 int main() {
     char line  = ' '; // The line the user wants to change
     char incordec = ' '; // The way the user wants to change the line
     u_int64 total  =   0; // The total of the 
 
-    const char* abacusBottomLines[6] = {};
     
-    const char* abacusTopLine    = "  O  O  O  O  O  O  O  O  O  O  ";
-    const char* abacusTopShifted = "  |  |  |  |  |  |  |  |  |  |  ";
+    const char* abacusTop[2*33] = {
+        "  |  |  |  |  |  |  |  |  |  |  ",
+        "  O  O  O  O  O  O  O  O  O  O  "
+    };
 
-    createTable(abacusBottomLines, abacusTopLine, abacusTopShifted);
+    const char* abacusBottom[5*33] = {
+        "  O  O  O  O  O  O  O  O  O  O  ",
+        "  O  O  O  O  O  O  O  O  O  O  ",
+        "  O  O  O  O  O  O  O  O  O  O  ",
+        "__O__O__O__O__O__O__O__O__O__O__"
+    };
+
+    createTable(abacusBottom, abacusTop);
 
     /* Using unsigned because it doesn't let things be negative! */ 
     u_int16 ones = 0; // The ones line 
@@ -46,37 +51,37 @@ int main() {
 
         switch(line) {
             case 'o':
-                if (incordec == 'i' && ones < 5)
+                if (incordec == 'i' && ones < 9)
                     ones++;
                 else if (incordec == 'd' && ones > 0)
                     ones--;
                 break;
             case 't':
-                if (incordec == 'i' && tens < 5)
+                if (incordec == 'i' && tens < 9)
                     tens++;
                 else if (incordec == 'd' && tens > 0)
                     tens--;
                 break;
             case 'h':
-                if (incordec == 'i' && hund < 5)
+                if (incordec == 'i' && hund < 9)
                     hund++;
                 else if (incordec == 'd' && hund > 0)
                     hund--;
                 break;
             case 'f':
-                if (incordec == 'i' && thou < 5)
+                if (incordec == 'i' && thou < 9)
                     thou++;
                 else if (incordec == 'd' && thou > 0)
                     thou--;
                 break;
             case 'm':
-                if (incordec == 'i' && mill < 5)
+                if (incordec == 'i' && mill < 9)
                     mill++;
                 else if (incordec == 'd' && mill > 0)
                     mill--;
                 break;
             case 'b':
-                if (incordec == 'i' && bill < 5)
+                if (incordec == 'i' && bill < 9)
                     bill++;
                 else if (incordec == 'd' && bill > 0)
                     bill--;
@@ -84,8 +89,7 @@ int main() {
             default:
                 std::cout << "Invalid option, Please re-enter!\n";
         }
-        std::cout << "\033[2J"
-        createTable(abacusBottomLines, abacusTopLine, abacusTopShifted);
+        createTable(abacusBottom, abacusTop);
         std::cout << "(O-ones, T-tens, H-hundreds, F-thousands, M-millions, B-billions, Q-quit): ";
         std::cin >> line;
         total = ones + (tens * 10) + (hund * 100) + (thou * 1000) + (mill * 1000000) + (bill * 1000000000);
@@ -94,15 +98,14 @@ int main() {
 }
 
 
-void createTable(const char* abacusBottomLines[6], const char* abacusTopLine, const char* abacusTopShifted) {
+void createTable(const char* abacusBottom[], const char* abacusTop[]) {
     std::cout << " ________________________________\n";
-    std::cout << "|" << abacusTopShifted << "|\n";
-    std::cout << "|" << abacusTopLine << "|\n";
+    std::cout << "|" << abacusTop[0]           << "|\n";
+    std::cout << "|" << abacusTop[1]           << "|\n";
     std::cout << "|==|==|==|==|==|==|==|==|==|==|==|\n";
-    std::cout << "|" << abacusBottomLines[1] << "|\n";
-    std::cout << "|" << abacusBottomLines[2] << "|\n";
-    std::cout << "|" << abacusBottomLines[3] << "|\n";
-    std::cout << "|" << abacusBottomLines[4] << "|\n";
-    std::cout << "|" << abacusBottomLines[5] << "|\n";
-    std::cout << "|" << abacusBottomLines[6] << "|\n";
+    std::cout << "|  |  |  |  |  |  |  |  |  |  |  |\n";
+    std::cout << "|" << abacusBottom[0]        << "|\n";
+    std::cout << "|" << abacusBottom[1]        << "|\n";
+    std::cout << "|" << abacusBottom[2]        << "|\n";
+    std::cout << "|" << abacusBottom[3]        << "|\n";
 }
