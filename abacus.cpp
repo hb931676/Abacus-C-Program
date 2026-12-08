@@ -84,6 +84,8 @@ int main() {
             default:
                 std::cout << "Invalid option, Please re-enter!\n";
         }
+        std::cout << "\033[2J"
+        createTable(abacusBottomLines, abacusTopLine, abacusTopShifted);
         std::cout << "(O-ones, T-tens, H-hundreds, F-thousands, M-millions, B-billions, Q-quit): ";
         std::cin >> line;
         total = ones + (tens * 10) + (hund * 100) + (thou * 1000) + (mill * 1000000) + (bill * 1000000000);
