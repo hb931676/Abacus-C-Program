@@ -1,6 +1,15 @@
 #include <iostream>
-/* A linked list library for easy use! */
-#include ".\headers\linkedlists.hpp"
+
+#ifdef __unix__
+	#define OS_UNIX /* Define if the operating system is unix based (basically just Linux) */
+	#include <unistd.h>
+	#include "./headers/linkedlists.hpp"
+#elif defiend(_WIN32) || defined(WIN32)
+	#define OS_WIN32 /* Define if the operating system is windows based */
+	#include <windows.h>
+	#include ".\headers\linkedlists.hpp"
+#endif
+
 
 typedef unsigned u_int16; // Regular Unsigned number
 typedef unsigned long long u_int64; // VERY large Unsigned number
@@ -8,29 +17,41 @@ typedef unsigned long long u_int64; // VERY large Unsigned number
 /* ASCII art for the abacus! 
     Defined at the bottom of the program!
 */
+
+/* Pre-defined function to create the abacus itself based on string table values */
 void createTable(const char* abacusBottom[], const char* abacusTop[]);
+
+/* template of undefined type for the array changing function below */
+template <typename T>
+
+void idxChngVal(T array[], int index, int newval) { /* Change the value of the index of a chosen array */
+	array[index] = newval;
+}
+
+/* The main function */
 
 int main() {
     char line  = ' '; // The line the user wants to change
     char incordec = ' '; // The way the user wants to change the line
     u_int64 total  =   0; // The total of the 
 
-    
-    const char* abacusTop[2*33] = {
-        "  |  |  |  |  |  |  |  |  |  |  ",
-        "  O  O  O  O  O  O  O  O  O  O  "
+    /* Honestly there is a better way to do this kind of stuff,
+		but these character tables are just the easiest to deal with */
+    const char abacusTop[2*0] = {
+        '|','|','|','|','|','|','|','|','|','|',
+        'O','O','O','O','O','O','O','O','O','O'
     };
 
-    const char* abacusBottom[5*33] = {
-        "  O  O  O  O  O  O  O  O  O  O  ",
-        "  O  O  O  O  O  O  O  O  O  O  ",
-        "  O  O  O  O  O  O  O  O  O  O  ",
-        "__O__O__O__O__O__O__O__O__O__O__"
+    const char abacusBottom[5*10] = {
+        '|','|','|','|','|','|','|','|','|','|',
+        'O','O','O','O','O','O','O','O','O','O',
+        'O','O','O','O','O','O','O','O','O','O',
+        'O','O','O','O','O','O','O','O','O','O'
     };
 
     createTable(abacusBottom, abacusTop);
 
-    /* Using unsigned because it doesn't let things be negative! */ 
+    /* Using unsigned because it doesn't let values be negative! */ 
     u_int16 ones = 0; // The ones line 
     u_int16 tens = 0; // The tens line 
     u_int16 hund = 0; // The hundreds line
@@ -42,7 +63,7 @@ int main() {
     std::cin >> line;
 
     line = tolower(line);
-
+	/* Main while loop! */
     while (line != 'q') {
         std::cout << "Do you want to increment or decrement the value chosen (i, d): ";
         std::cin >>  incordec;
@@ -97,7 +118,7 @@ int main() {
     return 0;
 }
 
-
+/* Defining the ASCII abacus creation table */
 void createTable(const char* abacusBottom[], const char* abacusTop[]) {
     std::cout << " ________________________________\n";
     std::cout << "|" << abacusTop[0]           << "|\n";
