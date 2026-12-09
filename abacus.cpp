@@ -125,6 +125,7 @@ int main() {
         std::cin >> line;
         total = ones + (tens * 10) + (hund * 100) + (thou * 1000) + (mill * 1000000) + (bill * 1000000000);
     }
+    system("pause");
     return 0;
 }
 
